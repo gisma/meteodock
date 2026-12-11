@@ -1,13 +1,12 @@
-# Local publication candidate
+# Source repository and release status
 
-This tree is a curated source export with a fresh Git history. It is not a public
-release. Private development material, environment/configuration files and datasets
-are excluded. Local operator paths do not define the software interfaces.
+This source tree starts from a curated export with a fresh publication history.
+Private development history, datasets, credentials, runtime configuration and
+operating logs are excluded. Software licences and data rights remain separate.
 
-Code/package versions and citation drafts retain the inspected development state.
-Release-version/citation finalization, public repository creation and DOI registration
-are later steps. Read `PUBLICATION_STATUS.json`; the regional application additionally
-requires explicit coauthor approval before its proposed team citation is published.
+Public source hosting is authorized. This is a development source publication,
+not a tagged software release or Zenodo deposit. Existing package versions are
+retained; release-version finalization, release tags and DOI registration are
+separate steps.
 
-Cross-repository documentation links currently refer to the sibling candidate trees.
-They will be finalized for the actual publication destinations before upload.
+See `PUBLICATION_STATUS.json` for source visibility and the remaining gates.

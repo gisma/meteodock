@@ -17,3 +17,4 @@ abstract: >-
   native-grid archive/catalog interfaces, forecast status and validated
   exported bundles. Hydrological processing and regional application choices
   belong to the separate consumers. Provider data keep their own terms.
+repository-code: "https://github.com/gisma/meteodock"

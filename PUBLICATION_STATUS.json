@@ -1,11 +1,16 @@
 {
   "schema_version": 1,
-  "kind": "local_publication_candidate",
-  "published": false,
-  "ready_for_public_transfer": false,
+  "kind": "source_repository",
+  "published": true,
+  "ready_for_public_transfer": true,
   "pending_release_metadata": true,
   "pending_coauthor_approval": false,
   "code_version": "0.1.0",
-  "git_history": "fresh_initial_commit_only",
-  "data_included": false
+  "git_history": "new_publication_history_from_curated_export",
+  "data_included": false,
+  "source_publication_authorized": true,
+  "uploaded_to_github": true,
+  "github_repository": "https://github.com/gisma/meteodock",
+  "github_visibility": "public",
+  "formal_release": false
 }

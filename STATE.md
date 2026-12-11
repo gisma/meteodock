@@ -1,8 +1,8 @@
-# MeteoDock candidate status
+# MeteoDock source status
 
-This is a local, unpublished publication candidate. Current package version:
+This source repository is publicly available. Current development package version:
 **0.1.0**. Release metadata/version finalization remains a separate step.
-This repository starts a new publication history and contains no imported
+This repository has a publication history starting from a curated source export and contains no imported
 private development history, datasets, accounts, credentials or operating logs.
 
 Implemented: independent package/CLI/bootstrap; catalog and version-1 bundles;

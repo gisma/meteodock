@@ -49,8 +49,8 @@ execution or field validation is complete. Public data/release controls and
 product attribution remain in force.
 
 For current commands and operating policy, use the
-[HyMoSim guide](../../../hymosim/README.md) and
-[BurgwaldHydro operations](../../../burgwaldhydro/OPERATIONS.md).
+[HyMoSim guide](https://github.com/gisma/hymosim/blob/main/README.md) and
+BurgwaldHydro operations (private regional application).
 The existing catalog/status/bundle contract is the integration boundary.
 Provider collection remains a single adapter responsibility.
 
