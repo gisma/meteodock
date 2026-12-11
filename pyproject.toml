@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "meteodock"
+version = "0.1.0"
+license = {file = "LICENSE"}
+authors = [{name = "Chris Reudenbach"}]
+description = "Meteorological data acquisition, validation and delivery: model fields, radar and station observations with provenance."
+requires-python = ">=3.10"
+dependencies = [
+  "eccodes",
+  "numpy",
+  "netCDF4",
+  "tomli; python_version < '3.11'",
+]
+
+[project.scripts]
+meteodock = "meteodock.cli:main"
+icond2arch = "meteodock.cli:main"
+
+[tool.setuptools]
+license-files = ["LICENSE", "LICENSES/*.txt", "LICENSING.md", "DATA_LICENSES.md", "THIRD_PARTY_NOTICES.md", "CITATION.cff", "licensing/*.json"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+meteodock = ["*.R", "resources/*.toml"]

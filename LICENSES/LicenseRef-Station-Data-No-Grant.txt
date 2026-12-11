@@ -1,0 +1,7 @@
+Station data: no licence grant by this software release.
+
+Project station metadata, coordinates, device identifiers, deployments, observations
+and field records are excluded from the software/documentation grants. The actual
+rights holders and hydrological project lead must determine any release/licence.
+Existing statutory permissions or separately obtained rights are not altered.
+This is a scope notice, not an additional restriction on AGPL-covered software.

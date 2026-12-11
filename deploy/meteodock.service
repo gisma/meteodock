@@ -1,0 +1,7 @@
+[Unit]
+Description=MeteoDock collection of configured ICON-D2 fields and precipitation forecasts
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/dev/meteodock
+ExecStart=%h/dev/meteodock/.venv/bin/meteodock run

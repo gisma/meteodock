@@ -1,0 +1,5 @@
+Third-party or mixed material: no new licence grant.
+
+Original authors and providers retain their rights. Inclusion in this working tree
+is not an open-redistribution permission. Preserve established notices and obtain
+or verify the relevant rights before including the material in a public release.

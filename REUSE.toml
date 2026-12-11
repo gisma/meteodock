@@ -1,0 +1,34 @@
+version = 1
+SPDX-PackageName = "MeteoDock"
+SPDX-PackageSupplier = "Chris Reudenbach"
+
+[[annotations]]
+path = ["src/**", "scripts/**", "tests/**", "deploy/**", "MANIFEST.in", "pyproject.toml", "config.example.toml", ".gitignore"]
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2026 Chris Reudenbach"
+SPDX-License-Identifier = "AGPL-3.0-or-later"
+
+[[annotations]]
+path = ["*.md", "integrations/**/*.md", "licensing/**"]
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2026 Chris Reudenbach"
+SPDX-License-Identifier = "CC-BY-SA-4.0"
+
+
+[[annotations]]
+path = "CITATION.cff"
+precedence = "override"
+SPDX-FileCopyrightText = "2026 Chris Reudenbach"
+SPDX-License-Identifier = "CC0-1.0"
+
+[[annotations]]
+path = "PUBLICATION_STATUS.json"
+precedence = "override"
+SPDX-FileCopyrightText = "2026 Chris Reudenbach"
+SPDX-License-Identifier = "CC0-1.0"
+
+[[annotations]]
+path = ["REUSE.toml", "LICENSES/manifest.json"]
+precedence = "override"
+SPDX-FileCopyrightText = "2026 Chris Reudenbach"
+SPDX-License-Identifier = "CC0-1.0"

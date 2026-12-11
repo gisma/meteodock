@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "kind": "local_publication_candidate",
+  "published": false,
+  "ready_for_public_transfer": false,
+  "pending_release_metadata": true,
+  "pending_coauthor_approval": false,
+  "code_version": "0.1.0",
+  "git_history": "fresh_initial_commit_only",
+  "data_included": false
+}

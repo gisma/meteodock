@@ -1,0 +1,10 @@
+[Unit]
+Description=Refresh MeteoDock ICON-D2 archive areas every hour
+
+[Timer]
+OnCalendar=*-*-* *:20:00
+Persistent=true
+Unit=meteodock.service
+
+[Install]
+WantedBy=timers.target

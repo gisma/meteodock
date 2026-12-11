@@ -1,0 +1,16 @@
+include README.md ARCHITECTURE.md SCIENCE.md STATE.md DECISIONS.md
+include REUSE.toml CITATION.cff LICENSING.md DATA_LICENSES.md THIRD_PARTY_NOTICES.md
+recursive-include scripts *.py *.sh *.R
+recursive-include docs *.md *.py *.css *.mjs *.svg *.json
+recursive-include licensing *.json
+recursive-include LICENSES *.txt *.json
+prune legacy
+prune work
+prune .venv
+prune build
+prune dist
+exclude config.toml
+exclude codex-session-*.md
+exclude .zenodo.draft.json
+global-exclude __pycache__ *.pyc *.sqlite3 *.gpg *.log
+include INSTALL.md MIGRATION.md config.example.toml

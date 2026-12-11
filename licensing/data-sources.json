@@ -1,0 +1,114 @@
+{
+  "review_date": "2026-12-11",
+  "software_license": "AGPL-3.0-or-later",
+  "sources": [
+    {
+      "id": "project-stations",
+      "scope": "Project station inventory, measurements, fieldwork and derived/mixed private products",
+      "status": "not_granted",
+      "license": "LicenseRef-Station-Data-No-Grant",
+      "attribution": "Rights holders to be confirmed with the hydrological project lead",
+      "redistribute_in_source_release": false
+    },
+    {
+      "id": "dwd-forecast",
+      "scope": "DWD ICON-D2 input consumed by the existing weather adapter",
+      "status": "provider_terms",
+      "license": "GeoNutzV as recorded in forecast exports; product-specific notices remain authoritative",
+      "urls": [
+        "https://www.dwd.de/copyright",
+        "https://www.wettergefahren.de/vorlagen_quellenangabe.html",
+        "https://www.gesetze-im-internet.de/geonutzv/"
+      ],
+      "attribution": "Datenbasis: Deutscher Wetterdienst, ICON-D2; describe spatial subset and precipitation-depth derivation",
+      "redistribute_in_source_release": false
+    },
+    {
+      "id": "dwd-observations",
+      "scope": "DWD stations, RADOLAN YW and adapter-only RW",
+      "status": "product_specific",
+      "license": "Preserve each export/product licence and DWD source notice; do not infer one blanket licence from the software",
+      "urls": [
+        "https://www.dwd.de/copyright"
+      ],
+      "redistribute_in_source_release": false
+    },
+    {
+      "id": "hvbg",
+      "scope": "HVBG terrain, surface, ATKIS and ALKIS inputs",
+      "status": "provider_terms",
+      "license": "HVBG open-data terms; product/service notice controls; personal cadastral data excluded",
+      "urls": [
+        "https://hvbg.hessen.de/open-data"
+      ],
+      "attribution": "HVBG; retain source and processing history",
+      "redistribute_in_source_release": false
+    },
+    {
+      "id": "hlnug-soils",
+      "scope": "BFD50 soil groups, field capacity and other HLNUG soil inputs",
+      "status": "licence_review_required",
+      "license": null,
+      "urls": [
+        "https://www.hlnug.de/themen/boden/information/bodenflaechenkataster-und-kartenwerke/bfd50",
+        "https://umweltdaten.hessen.de/arcgis/rest/services/boden/bfd50/MapServer?f=pjson"
+      ],
+      "attribution": "Hessisches Landesamt für Naturschutz, Umwelt und Geologie",
+      "evidence": "Service metadata inspected 2026-12-11 states HLNUG copyright; that alone does not establish an open redistribution licence.",
+      "redistribute_in_source_release": false
+    },
+    {
+      "id": "corine",
+      "scope": "CORINE Land Cover 2018 reference and derived roughness/sealing proxies",
+      "status": "provider_terms",
+      "license": "Copernicus/EEA product-specific data policy and source notice; not AGPL",
+      "urls": [
+        "https://land.copernicus.eu/en/products/corine-land-cover"
+      ],
+      "attribution": "Copernicus Land Monitoring Service / European Environment Agency; preserve product/version and transformations",
+      "redistribute_in_source_release": false
+    },
+    {
+      "id": "osm",
+      "scope": "OpenStreetMap vector/database input",
+      "status": "established",
+      "license": "ODbL-1.0",
+      "urls": [
+        "https://www.openstreetmap.org/copyright"
+      ],
+      "attribution": "© OpenStreetMap contributors",
+      "redistribute_in_source_release": false
+    },
+    {
+      "id": "background-maps",
+      "scope": "OpenStreetMap, OpenTopoMap, basemap.de and TopPlusOpen tiles",
+      "status": "service_specific",
+      "license": "Provider-specific tile/map licence and usage policy; OpenTopoMap tiles CC-BY-SA-3.0, basemap.de CC-BY-4.0, TopPlusOpen dl-de/by-2-0 according to selected service metadata",
+      "urls": [
+        "https://opentopomap.org/about",
+        "https://www.openstreetmap.org/copyright",
+        "https://gdz.bkg.bund.de/index.php/default/hinweise-zu-nutzungsbedingungen-und-quellenvermerken/"
+      ],
+      "redistribute_in_source_release": false
+    },
+    {
+      "id": "open-meteo",
+      "scope": "Historical Open-Meteo weather data and course-derived copies",
+      "status": "provider_terms",
+      "license": "CC-BY-4.0 for data as identified by its provider; API service terms are separate",
+      "urls": [
+        "https://open-meteo.com/en/terms"
+      ],
+      "attribution": "Open-Meteo.com and underlying provider, including DWD for ICON-D2",
+      "redistribute_in_source_release": false
+    },
+    {
+      "id": "other-inputs",
+      "scope": "NOAA/CMORPH, imagery, vegetation products and historical/course datasets",
+      "status": "product_specific_review",
+      "license": null,
+      "attribution": "Retain original manifests, sources and input-specific terms; course-code CC0 is not a data licence",
+      "redistribute_in_source_release": false
+    }
+  ]
+}

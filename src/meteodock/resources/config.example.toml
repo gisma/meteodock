@@ -1,0 +1,217 @@
+# Copy to config.toml and adapt. Run 'meteodock check' first: it compares
+# this list with the parameter directories on the server.
+
+[source]
+base_url = "https://opendata.dwd.de/weather/nwp/v1/m/icon-d2"
+attribution = "Deutscher Wetterdienst (DWD), ICON-D2, open data"
+# Verify against the DWD open-data terms of use before publishing derived data.
+licence = "DWD ICON-D2; preserve product-specific terms and attribution: https://www.wettergefahren.de/vorlagen_quellenangabe.html"
+user_agent = "meteodock/0.1 (contact: CHANGE-ME)"
+timeout_s = 60
+
+[archive]
+root = "~/meteodock-data"
+# DWD keeps about 24 h; every hourly call retries everything still in this window.
+window_hours = 27
+publication_grace_hours = 2
+# Lead times kept from each 3-hourly run: +1, +2, +3 h give a gap-free series.
+lead_hours = [1, 2, 3]
+
+[area]
+# Bounding rectangle of Hessen, Niedersachsen and Nordrhein-Westfalen.
+# PROVISIONAL, rounded outward. Replace with the output of scripts/box_from_gadm.R.
+west = 5.8
+east = 11.7
+south = 49.3
+north = 54.0
+buffer_deg = 0.1
+provenance = "provisional, rounded outward; to be replaced by scripts/box_from_gadm.R (GADM 4.1 level 1)"
+
+# kind: instant | accum_since_start | mean_since_start | max_since_last_output
+# The raw field is archived as published; kind is metadata for later derivation
+# (interval sums, interval means). Kinds follow ICON conventions and are to be
+# confirmed against the DWD ICON database reference.
+
+# --- near-surface state ---
+[[param]]
+name = "T_2M"
+kind = "instant"
+[[param]]
+name = "TD_2M"
+kind = "instant"
+[[param]]
+name = "RELHUM_2M"
+kind = "instant"
+[[param]]
+name = "U_10M"
+kind = "instant"
+[[param]]
+name = "V_10M"
+kind = "instant"
+[[param]]
+name = "VMAX_10M"
+kind = "max_since_last_output"
+[[param]]
+name = "PS"
+kind = "instant"
+[[param]]
+name = "PMSL"
+kind = "instant"
+[[param]]
+name = "T_G"
+kind = "instant"
+[[param]]
+name = "TQV"
+kind = "instant"
+
+# --- clouds and convection ---
+[[param]]
+name = "CLCT"
+kind = "instant"
+[[param]]
+name = "CLCL"
+kind = "instant"
+[[param]]
+name = "CLCM"
+kind = "instant"
+[[param]]
+name = "CLCH"
+kind = "instant"
+[[param]]
+name = "CAPE_ML"
+kind = "instant"
+
+# --- precipitation (TOT_PREC every 15 min) ---
+[[param]]
+name = "TOT_PREC"
+kind = "accum_since_start"
+step_minutes = 15
+[[param]]
+name = "RAIN_GSP"
+kind = "accum_since_start"
+[[param]]
+name = "SNOW_GSP"
+kind = "accum_since_start"
+[[param]]
+name = "GRAU_GSP"
+kind = "accum_since_start"
+
+# --- radiation and surface fluxes (averaged since run start) ---
+[[param]]
+name = "ASWDIR_S"
+kind = "mean_since_start"
+[[param]]
+name = "ASWDIFD_S"
+kind = "mean_since_start"
+[[param]]
+name = "ASOB_S"
+kind = "mean_since_start"
+[[param]]
+name = "ATHB_S"
+kind = "mean_since_start"
+[[param]]
+name = "ALHFL_S"
+kind = "mean_since_start"
+[[param]]
+name = "ASHFL_S"
+kind = "mean_since_start"
+
+# --- snow and runoff ---
+[[param]]
+name = "H_SNOW"
+kind = "instant"
+[[param]]
+name = "W_SNOW"
+kind = "instant"
+[[param]]
+name = "RUNOFF_S"
+kind = "accum_since_start"
+[[param]]
+name = "RUNOFF_G"
+kind = "accum_since_start"
+
+# --- added after the server check of 1 Dec 2026 ---
+[[param]]
+name = "TMAX_2M"
+kind = "max_since_last_output"
+[[param]]
+name = "TMIN_2M"
+kind = "min_since_last_output"
+[[param]]
+name = "APAB_S"
+kind = "mean_since_start"
+[[param]]
+name = "ASWDIFU_S"
+kind = "mean_since_start"
+[[param]]
+name = "ALB_RAD"
+kind = "instant"
+[[param]]
+name = "RAIN_CON"
+kind = "accum_since_start"
+[[param]]
+name = "SNOW_CON"
+kind = "accum_since_start"
+[[param]]
+name = "FRESHSNW"
+kind = "instant"
+[[param]]
+name = "SNOWC"
+kind = "instant"
+[[param]]
+name = "RHO_SNOW"
+kind = "instant"
+[[param]]
+name = "T_SNOW"
+kind = "instant"
+[[param]]
+name = "LAI"
+kind = "instant"
+lead_hours = [0]
+[[param]]
+name = "PLCOV"
+kind = "instant"
+lead_hours = [0]
+[[param]]
+name = "ROOTDP"
+kind = "instant"
+lead_hours = [0]
+[[param]]
+name = "Z0"
+kind = "instant"
+
+# --- soil (multi-level); level codes from 'meteodock levels', 1 Dec 2026.
+# lvt1 106 = depth below land surface, lv1 in metres (TERRA layer boundaries).
+[[param]]
+name = "W_SO"
+kind = "instant"
+levels = [["106", "0.0"], ["106", "0.01"], ["106", "0.03"], ["106", "0.09"], ["106", "0.27"], ["106", "0.81"], ["106", "2.43"], ["106", "7.29"]]
+[[param]]
+name = "W_SO_ICE"
+kind = "instant"
+levels = [["106", "0.0"], ["106", "0.01"], ["106", "0.03"], ["106", "0.09"], ["106", "0.27"], ["106", "0.81"], ["106", "2.43"], ["106", "7.29"]]
+[[param]]
+name = "SMI"
+kind = "instant"
+levels = [["106", "0.0"], ["106", "0.01"], ["106", "0.03"], ["106", "0.09"], ["106", "0.27"], ["106", "0.81"], ["106", "2.43"], ["106", "7.29"]]
+[[param]]
+name = "T_SO"
+kind = "instant"
+levels = [["106", "0.0"], ["106", "0.005"], ["106", "0.02"], ["106", "0.06"], ["106", "0.18"], ["106", "0.54"], ["106", "1.62"], ["106", "4.86"], ["106", "14.58"]]
+
+# Full ICON-D2 precipitation forecasts for the Burgwald operational domains.
+[forecast]
+enabled = false
+retry_hours = 24
+stale_hours = 7
+keep_complete_runs = 2
+workers = 8
+public = false
+
+[forecast.area]
+west = 8.76
+east = 8.96
+south = 50.88
+north = 51.02
+buffer_deg = 0.04
+provenance = "Rotes Wasser 101 and Bentreff t108 from the Burgwald 10 m domains"

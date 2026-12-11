@@ -1,0 +1,19 @@
+# Adapter software citation; separate from core and regional project credit.
+cff-version: 1.2.0
+message: >-
+  Cite the weather adapter and version used separately from HyMoSim,
+  BurgwaldHydro and the input datasets. This metadata asserts no public DOI
+  or deposit and does not license provider datasets.
+type: software
+title: "MeteoDock: Meteorological data acquisition, validation and delivery"
+version: 0.1.0
+license: AGPL-3.0-or-later
+authors:
+  - family-names: Reudenbach
+    given-names: Chris
+abstract: >-
+  Independent meteorological-data upstream for multiple consumers, currently
+  implementing public DWD products,
+  native-grid archive/catalog interfaces, forecast status and validated
+  exported bundles. Hydrological processing and regional application choices
+  belong to the separate consumers. Provider data keep their own terms.
