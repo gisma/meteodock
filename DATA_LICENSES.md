@@ -2,7 +2,7 @@
 
 Software AGPL and documentation CC BY-SA grants cover original authored works, not
 input datasets. `licensing/data-sources.json` is the maintained rights/source register.
-All real input and output datasets are excluded from the planned source-only release.
+All real input and output datasets are excluded from the source-only software release.
 
 | Material | Treatment |
 |---|---|
@@ -21,3 +21,8 @@ Do not treat public downloadability, an HTTP 200 response or a source label as a
 open licence. Retain original rights notices in bundles and mark derivations. New
 source-code licensing does not rewrite historical input metadata or change releases.
 For mixed outputs, establish the applicable input/data rights before redistribution.
+
+Direct DWD station snapshots retain provider descriptions and source provenance.
+The reviewed daily-KL v24.3 description states CC BY 4.0. Other families retain
+their own accompanying product terms; the software licence does not replace them.
+See [DWD_ACCESS.md](DWD_ACCESS.md).

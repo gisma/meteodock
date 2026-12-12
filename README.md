@@ -1,16 +1,39 @@
 # MeteoDock
 
+## Version 0.1.0: direct access, archives and a local GUI
+
+MeteoDock provides direct individual/bulk DWD station access and optional
+project snapshots alongside its ICON-D2, forecast, radar and collected-station
+readers. Interpolation and hydrological calculations belong to consumers.
+
+```sh
+bash scripts/install.sh --venv /path/to/meteodock-env
+/path/to/meteodock-env/bin/meteodock gui
+# Open http://127.0.0.1:8768
+```
+
+Direct station access needs no permanent DWD archive. For existing ICON/radar
+inputs, launch `meteodock gui --archive /path/to/meteodock-data`. Under **Data
+source**, choose an implemented reader. Other sources show their actual status.
+**Copy this selection as a command** generates the equivalent CLI operation;
+**Copy command** copies it without executing it.
+
+See [source selection and CLI copying](GUI_SOURCES.md),
+[direct station access and native semantics](DWD_ACCESS.md),
+[installation](INSTALL.md), [release notes](RELEASE_NOTES.md) and
+[software citation](CITATION.cff). The package is independently installable.
+
 **Meteorological data acquisition, validation and delivery.**
 
 An independent meteorological upstream for models, analyses and applications.
 BurgwaldHydro is one consumer through the HyMoSim framework.
 It collects and checks source data, retains provenance and publishes a catalog
-and portable bundles. Implemented products include ICON-D2 fields/48 h forecasts,
-RADOLAN YW/RW radar and DWD five-minute station precipitation. HyMoSim performs
+and portable bundles. Implemented products include direct native-resolution DWD observations,
+ICON-D2 fields/48 h forecasts, RADOLAN YW/RW radar and collected station precipitation. HyMoSim performs
 model-grid interpolation, hydrological forcing and Itzi calculations downstream.
 
 The Python distribution, import package and primary CLI are `meteodock`.
-The repository is `~/dev/meteodock`. The legacy `icond2arch` command remains a
+The legacy `icond2arch` command remains a
 compatibility entry point. Source product IDs and archive formats are unchanged;
 see [the naming transition](MIGRATION.md) for existing installations.
 

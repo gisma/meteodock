@@ -14,3 +14,7 @@ exclude codex-session-*.md
 exclude .zenodo.draft.json
 global-exclude __pycache__ *.pyc *.sqlite3 *.gpg *.log
 include INSTALL.md MIGRATION.md config.example.toml
+
+include DWD_ACCESS.md
+include GUI_SOURCES.md
+include RELEASE_NOTES.md PUBLICATION.md PUBLICATION_STATUS.json

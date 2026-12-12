@@ -1,5 +1,14 @@
 # Installation and operation
 
+## Local selection interface and direct observations
+
+After independent installation, run `meteodock gui` for on-demand station access
+without an archive. Add `--archive /path/to/meteodock-data` to connect existing
+ICON, radar and collected-station products. Optional `--project-root` enables
+explicit retained project snapshots outside the source tree. No setup command
+starts the GUI, a collection timer or model jobs. See [GUI_SOURCES.md](GUI_SOURCES.md)
+and [DWD_ACCESS.md](DWD_ACCESS.md) for selections and generated CLI commands.
+
 The software is **MeteoDock**. Existing installations should follow the
 [naming transition](MIGRATION.md); the commands below use the canonical names.
 

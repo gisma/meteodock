@@ -389,11 +389,20 @@ def cmd_catalog(args) -> int:
 
 
 def main(argv=None) -> int:
+    arguments = list(sys.argv[1:] if argv is None else argv)
+    if arguments and arguments[0] == "dwd":
+        from .dwd_cli import main as dwd_main
+        return dwd_main(arguments[1:])
+    if arguments and arguments[0] == "gui":
+        from .dwd_web import main as gui_main
+        return gui_main(arguments[1:])
     ap = argparse.ArgumentParser(prog="meteodock", description=__doc__)
     ap.add_argument("-c", "--config", default="config.toml")
     ap.add_argument("-v", "--verbose", action="store_true")
     ap.add_argument("--area", help="select one named area (default: all configured areas)")
     sub = ap.add_subparsers(dest="cmd", required=True)
+    sub.add_parser("dwd", help="on-demand DWD station catalog, CSV queries and project bundles; use dwd --help")
+    sub.add_parser("gui", help="local weather-source selection interface; use gui --help")
     doctor = sub.add_parser("doctor", help="offline installed-dependency checks")
     doctor.add_argument("--stations", action="store_true", help="also require the optional R station runtime")
     init_config = sub.add_parser("init-config", help="write a new configuration template without collecting data")

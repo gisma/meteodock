@@ -5,6 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "meteodock"
 version = "0.1.0"
+readme = "README.md"
 license = {file = "LICENSE"}
 authors = [{name = "Chris Reudenbach"}]
 description = "Meteorological data acquisition, validation and delivery: model fields, radar and station observations with provenance."
@@ -15,6 +16,10 @@ dependencies = [
   "netCDF4",
   "tomli; python_version < '3.11'",
 ]
+
+[project.urls]
+Repository = "https://github.com/gisma/meteodock"
+Documentation = "https://github.com/gisma/meteodock/blob/main/GUI_SOURCES.md"
 
 [project.scripts]
 meteodock = "meteodock.cli:main"
@@ -27,4 +32,4 @@ license-files = ["LICENSE", "LICENSES/*.txt", "LICENSING.md", "DATA_LICENSES.md"
 where = ["src"]
 
 [tool.setuptools.package-data]
-meteodock = ["*.R", "resources/*.toml"]
+meteodock = ["*.R", "resources/*.toml", "resources/*.html", "resources/*.js"]

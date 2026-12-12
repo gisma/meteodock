@@ -20,8 +20,8 @@ providers, ensemble members or unrelated reanalysis products.
 Provider flags are retained. The consumer currently requests DWD `QN >= 2` and
 at least three stations per interval for Burgwald events. These are current
 consumer policy, not universal weather-adapter quality definitions or a generic
-ordering valid for another provider. The adapter's fixed 50 km station-selection
-buffer is an implementation constraint, not a scientifically universal radius.
+ordering valid for another provider. The legacy collected-RS_05 reader's fixed 50 km station-selection buffer is
+an implementation constraint. It does not apply to direct CDC queries.
 
 Source-native geographic subsetting and documented decoding/normalization belong
 here. Interpolation onto a 10 m hydraulic case grid, spatial averaging over a
@@ -39,3 +39,12 @@ gap-free observations or interchangeable model/reanalysis values.
 Source evidence and unanswered access questions are in
 [SOURCE_ROADMAP.md](SOURCE_ROADMAP.md) and the dated [DECISIONS.md](DECISIONS.md).
 Dataset rights remain separate: [DATA_LICENSES.md](DATA_LICENSES.md).
+
+## Native on-demand DWD observations
+
+The direct CDC path preserves provider columns, values, missing-value codes,
+reference labels and QN/QB fields, with no interpolation or generic quality
+ranking. Daily reference dates do not imply uniform UTC accumulation intervals.
+PM in daily KL is station-level pressure; TGK is minimum air temperature at 5 cm.
+Consumers choose filtering, aggregation and interpolation explicitly. See
+[DWD_ACCESS.md](DWD_ACCESS.md) for overlap, coverage and source-document semantics.

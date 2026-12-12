@@ -1,12 +1,13 @@
-# Source repository and release status
+# Source snapshot and versioned publication
 
-This source tree starts from a curated export with a fresh publication history.
-Private development history, datasets, credentials, runtime configuration and
-operating logs are excluded. Software licences and data rights remain separate.
+This is the reviewed MeteoDock 0.1.0 source snapshot. It uses the curated public
+history, separate from private development history. Source archives contain no
+real datasets, accounts, credentials, runtime configuration or operating logs.
 
-Public source hosting is authorized. This is a development source publication,
-not a tagged software release or Zenodo deposit. Existing package versions are
-retained; release-version finalization, release tags and DOI registration are
-separate steps.
+The software version and author are in CITATION.cff. Actual tagged publication
+is listed on the [release page](https://github.com/gisma/meteodock/releases/tag/v0.1.0).
+No DOI is invented or asserted by this snapshot. Any Zenodo deposit is a separate,
+explicitly approved manual upload; no GitHub account integration is required.
+Provider-data rights and original-code/document licences remain separate.
 
-See `PUBLICATION_STATUS.json` for source visibility and the remaining gates.
+See RELEASE_NOTES.md, GUI_SOURCES.md, DWD_ACCESS.md and LICENSING.md.

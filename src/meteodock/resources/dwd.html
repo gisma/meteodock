@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MeteoDock · Weather data sources</title>
+<style>
+[hidden]{display:none!important}
+:root{font:16px/1.5 system-ui,sans-serif;color:#142d40;background:#f1f5f7;accent-color:#126d89}*{box-sizing:border-box}body{margin:0}main{max-width:1180px;margin:auto;padding:28px 20px}header{margin-bottom:24px}h1{margin:0;font-size:2rem}h2{font-size:1.15rem;margin:0 0 14px}p{margin:8px 0;color:#435c6a}section{background:white;border:1px solid #d5e0e5;border-radius:12px;padding:22px;margin:16px 0}label{display:block;font-weight:600;font-size:.9rem}input,select,button{font:inherit;border:1px solid #b5c8d1;border-radius:6px;padding:9px 11px}input,select{width:100%;margin:5px 0 14px;background:white}button{background:#126d89;color:white;cursor:pointer;margin:4px 8px 4px 0}button.secondary{color:#16465a;background:white}button:disabled{opacity:.5;cursor:wait}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 20px}.check{display:flex;align-items:center;gap:8px;font-weight:400}.check input{width:auto;margin:0}.hint{font-size:.85rem;color:#486371}.stations{max-height:270px;overflow:auto;border:1px solid #d5e0e5;border-radius:6px;margin:8px 0}.stations label{padding:6px 12px;border-bottom:1px solid #edf1f3}.stations input{width:auto;margin:0 8px 0 0}.notice{background:#e8f4f6;padding:12px 16px;border-radius:8px}#status{white-space:pre-wrap}#status.error{color:#a22121}table{border-collapse:collapse;font-size:.85rem;width:100%}td,th{padding:6px 10px;text-align:left;border-bottom:1px solid #d5e0e5;white-space:nowrap}th{background:#edf4f6}.overflow{overflow:auto;max-height:430px}a{color:#126d89}details{margin-top:12px}summary{cursor:pointer}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:.8rem}#metadata{margin-top:16px}@media(max-width:650px){.grid{grid-template-columns:1fr}section{padding:16px}main{padding:16px}}
+textarea{width:100%;font:14px/1.5 ui-monospace,monospace;padding:12px;border:1px solid #b5c8d1;border-radius:6px;resize:vertical}#source-roadmap li{margin:10px 0}
+</style>
+<main>
+<header><h1>MeteoDock</h1><p>Weather data sources · choose, inspect, download and reuse</p>
+<p class="notice">Choose direct station access or an existing MeteoDock data archive. Source availability and collection are explicit. Downloads and optional project snapshots are your choices.</p></header>
+<section><h2>1 · Choose a source and product</h2>
+<label>Data source<select id="source" aria-label="Data source"></select></label>
+<p id="source-hint" class="hint"></p>
+<details><summary>Other sources and their implementation status</summary><ul id="source-roadmap"></ul></details>
+<div id="station-options">
+<div class="grid"><label>Time resolution<select id="resolution"><option value="daily">Daily</option><option value="hourly">Hourly</option><option value="10_minutes">10 minutes</option><option value="5_minutes">5 minutes</option></select></label>
+<label>Observation product<select id="product"></select></label>
+<label>Source periods<select id="periods"><option value="historical,recent">Historical and recent</option><option value="historical">Historical</option><option value="recent">Recent</option></select></label>
+<label>Variables<select id="variables" multiple size="4" aria-label="Variables"><option value="" selected>All native columns</option></select></label></div>
+<p class="hint" id="product-hint"></p>
+<details><summary>What is preserved?</summary><p>Native DWD values, missing-value codes, quality flags and reference labels. There is no interpolation, gap filling, resampling or automatic quality threshold. Historical data take precedence over recent data on overlap; conflicts are counted. The project bundle includes source URLs, checksums and provider documentation. Daily reference dates do not necessarily describe midnight-to-midnight UTC intervals.</p></details>
+</div><div id="archive-options" hidden>
+<label>MeteoDock data archive<input id="source-archive" placeholder="Path to an existing archive"></label>
+<button id="inspect-archive" class="secondary">Inspect available products</button>
+<div class="grid"><label id="run-label">Model start<input id="run" placeholder="UTC timestamp, or latest for the 48-hour forecast"></label>
+<div id="icon-field-options"><label>Field<select id="field"><option>TOT_PREC</option></select></label>
+<label>Lead times in minutes<input id="leads" value="60,120,180"></label></div></div>
+<label id="collect-label" class="check"><input type="checkbox" id="collect-missing">Retrieve missing observations into this archive when I request data</label>
+<label id="legacy-bbox-label">Station search bounds, optional<input id="legacy-bbox" placeholder="west,south,east,north; otherwise reuse the collected area"></label>
+<p class="hint">ICON fields and complete forecasts use the configured collector. The observation retrieval switch applies only to radar and collected station windows. Native radar grids can produce large files; begin with a short period.</p>
+<details><summary>Selected archive metadata</summary><pre id="archive-summary">Inspect the archive to see available fields and forecast status.</pre></details>
+</div></section>
+<section id="stations-section"><h2>2 · Choose stations</h2>
+<button id="load-stations" class="secondary">Load DWD station list</button><span class="hint" id="station-count">No station list loaded.</span>
+<input id="search" type="search" placeholder="Search by station name or ID" aria-label="Search stations">
+<div id="stations" class="stations"></div>
+<label class="check"><input type="checkbox" id="all-stations">All stations matching the time window and optional bounds — potentially a large download</label>
+<p class="hint" id="selection-count">0 stations selected.</p>
+<label>Geographic bounds, optional<input id="bbox" placeholder="west,south,east,north; no automatic buffer"></label>
+</section>
+<section id="time-section"><h2>3 · Choose a period</h2><div class="grid">
+<label>Start, inclusive<input id="start" type="date" required></label>
+<label>End, exclusive<input id="end" type="date" required></label></div>
+<p id="time-hint" class="hint">Subdaily products also accept UTC timestamps, for example 2026-12-01T12:00Z. A date selects midnight as a reference-label boundary. Availability and station coverage vary; an existing station listing does not guarantee complete observations.</p>
+</section>
+<section><h2>4 · Inspect or save</h2>
+<button id="preview">Preview up to 100 rows</button><button id="csv" class="secondary">Download selected CSV</button><button id="bundle" class="secondary">Download project bundle</button>
+<label class="check" style="margin-top:12px"><input type="checkbox" id="archive" disabled>Also retain the bundle on this computer for a project</label>
+<label id="project-label" hidden>Project name<input id="project" placeholder="Letters, numbers, underscores or hyphens"></label>
+<p class="hint" id="archive-hint">Server-side project archiving is disabled unless a project directory is configured when starting the GUI.</p>
+<p class="hint">A project bundle contains the selected observations, station metadata, retrieval provenance and file checksums. CSV alone does not carry all of that context. Original full-station ZIP retention is available explicitly through the CLI.</p>
+</section>
+<section><h2>Copy this selection as a command</h2>
+<p id="command-note" class="hint">Complete the selection to generate a command.</p>
+<div class="grid"><label>CLI action<select id="command-action"><option value="read">Read CSV to standard output</option><option value="export">Export a self-contained bundle</option></select></label>
+<label>CLI output directory (bundle export)<input id="command-output" value="./meteodock-bundle"></label></div>
+<textarea id="command" rows="5" readonly aria-label="Generated CLI command"></textarea>
+<button id="copy-command" class="secondary" disabled>Copy command</button>
+</section>
+<section aria-live="polite"><h2>Results</h2><p id="status">Choose a product and stations to begin.</p><div class="overflow" id="table"></div><div id="metadata"></div></section>
+<footer><p class="hint">Source data: Deutscher Wetterdienst, with product-specific attribution in each bundle. Provider data retain their own terms. MeteoDock is designed and developed by Chris Reudenbach. MeteoDock preserves observation and forecast identities.</p></footer>
+</main>
+<script src="/gui.js" defer></script>
+</html>

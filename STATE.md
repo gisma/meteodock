@@ -1,16 +1,28 @@
-# MeteoDock source status
+# MeteoDock 0.1.0 source snapshot
 
-This source repository is publicly available. Current development package version:
-**0.1.0**. Release metadata/version finalization remains a separate step.
-This repository has a publication history starting from a curated source export and contains no imported
-private development history, datasets, accounts, credentials or operating logs.
+This snapshot contains the reviewed 0.1.0 implementation. Actual software-release
+publication is recorded on the [versioned release page](https://github.com/gisma/meteodock/releases/tag/v0.1.0);
+the snapshot itself does not assert a Zenodo DOI or a provider-data release.
 
-Implemented: independent package/CLI/bootstrap; catalog and version-1 bundles;
-DWD ICON-D2 short-lead fields and deterministic 48 h precipitation; RADOLAN YW/RW;
-RS_05 meteorological stations; offline dependency checks, configuration template
-and installed-path collector-unit preparation. The legacy command remains an alias.
+Implemented: independent installation; direct individual/bulk DWD station queries
+through 19 daily/hourly/10-minute/5-minute families; optional project snapshots;
+ICON-D2 fields and complete 48-hour precipitation forecasts; RADOLAN YW/RW and
+collected RS_05 windows; native catalog/bundles; local source-selection GUI with
+copyable commands. Planned/consumer-only sources retain their explicit status.
 
-New provider connectors, uniform coverage/status and generic provider registration
-remain planned. The fixed station search buffer and persisted bbox are documented
-constraints. See [architecture](ARCHITECTURE.md), [semantics](SCIENCE.md),
-[source roadmap](SOURCE_ROADMAP.md) and [installation](INSTALL.md).
+Validation: 54 Python tests, desktop/mobile browser and clipboard checks, and
+fresh regular-package installation with source unavailable. Dated live probes
+checked one station at daily/hourly/10-minute resolutions and a retained complete
+forecast export. These are bounded software checks, not nationwide historical
+coverage, field calibration or hydrological validation.
+
+Native values, missing codes and quality fields are retained. The direct station
+path applies no generic quality ranking, gap filling or interpolation. Daily
+reference dates and product-specific subdaily intervals remain distinct.
+The legacy collected-RS_05 path retains its documented buffer/area constraints.
+Provider data and third-party software keep their own terms.
+
+The original development history, datasets, private configuration, credentials,
+session records and operating logs are excluded. Software author: Chris Reudenbach.
+See [release notes](RELEASE_NOTES.md), [source selection](GUI_SOURCES.md),
+[station access](DWD_ACCESS.md), [science](SCIENCE.md) and [licensing](LICENSING.md).

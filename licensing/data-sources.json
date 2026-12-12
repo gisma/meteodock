@@ -1,5 +1,5 @@
 {
-  "review_date": "2026-12-11",
+  "review_date": "2026-12-12",
   "software_license": "AGPL-3.0-or-later",
   "sources": [
     {
@@ -108,6 +108,18 @@
       "status": "product_specific_review",
       "license": null,
       "attribution": "Retain original manifests, sources and input-specific terms; course-code CC0 is not a data licence",
+      "redistribute_in_source_release": false
+    },
+    {
+      "id": "dwd-cdc-station-observations",
+      "scope": "On-demand native daily/hourly/10-minute/5-minute DWD station selections",
+      "status": "product_specific",
+      "license": "Daily KL description v24.3 states CC-BY-4.0; preserve accompanying description and terms for every other product",
+      "urls": [
+        "https://opendata.dwd.de/climate_environment/CDC/observations_germany/climate/",
+        "https://opendata.dwd.de/climate_environment/CDC/observations_germany/climate/daily/kl/DESCRIPTION_obsgermany-climate-daily-kl_en.pdf"
+      ],
+      "attribution": "Deutscher Wetterdienst, Climate Data Center; preserve dataset/product, source URL, retrieval time and transformations",
       "redistribute_in_source_release": false
     }
   ]

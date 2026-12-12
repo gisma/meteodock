@@ -1,5 +1,15 @@
 # Weather products: implemented paths and expansion plan
 
+## Version 0.1.0 station access and source visibility
+
+Direct DWD observations are now implemented through 19 native-resolution station
+families. Individual/bulk retrieval uses temporary storage; a lasting project
+snapshot is an explicit choice. The local GUI shares these readers, connects the
+five existing archive-backed products and generates copyable native CLI commands.
+It shows other sources as consumer-only, planned or investigated rather than
+claiming a working connector. See [GUI_SOURCES.md](GUI_SOURCES.md) and
+[DWD_ACCESS.md](DWD_ACCESS.md) for the exact accepted scope and limits.
+
 Scope reaffirmed by the project lead on 11 December 2026. This is the roadmap
 for one shared weather adapter serving BurgwaldHydro and other consumers.
 Implementation status below is based on the current source; external access
@@ -75,6 +85,6 @@ candidate. Priorities and evidence are retained in
    architecture or ensemble implementation before it exists.
 4. Implement one agreed connector against sample/overlap tests before widening
    the historical or forecast offering.
-5. Resume repository/publication separation and Zenodo preparation once this
-   component's extension and coverage boundaries are settled. No remote or deposit is
-   created by this documentation review.
+5. Prepare versioned releases from the accepted scope and curated source. Each
+   actual upload, push or deposit requires explicit approval; source data and
+   private development history remain outside the software release.

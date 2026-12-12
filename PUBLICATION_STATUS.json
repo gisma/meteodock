@@ -1,16 +1,17 @@
 {
   "schema_version": 1,
-  "kind": "source_repository",
-  "published": true,
-  "ready_for_public_transfer": true,
-  "pending_release_metadata": true,
-  "pending_coauthor_approval": false,
+  "kind": "software_source_snapshot",
   "code_version": "0.1.0",
-  "git_history": "new_publication_history_from_curated_export",
+  "software_author": "Chris Reudenbach",
+  "repository": "https://github.com/gisma/meteodock",
+  "release_tag": "v0.1.0",
+  "release_url": "https://github.com/gisma/meteodock/releases/tag/v0.1.0",
+  "publication_status_authority": "versioned_release_page",
+  "git_history": "curated_publication_history",
   "data_included": false,
-  "source_publication_authorized": true,
-  "uploaded_to_github": true,
-  "github_repository": "https://github.com/gisma/meteodock",
-  "github_visibility": "public",
-  "formal_release": false
+  "doi": null,
+  "zenodo_route": "separately_approved_manual_upload",
+  "license": "AGPL-3.0-or-later",
+  "documentation_license": "CC-BY-SA-4.0",
+  "citation_metadata_license": "CC0-1.0"
 }

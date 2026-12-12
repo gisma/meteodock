@@ -166,3 +166,20 @@ the requested coverage against the archived payloads. A request that overlaps
 the current collector's exclusive lock can return a retry status. For scheduled
 consumers, publish the most recent validated bundles after collection so
 their normal reads can use those artifacts during the next collection.
+
+## 12 December 2026 — on-demand station access and optional project snapshots
+
+DWD remains the observation archive. Support individual and bulk native-resolution
+queries without compulsory local archival; explicitly save selected project
+inputs with provenance when requested. A small local GUI shares the CLI reader.
+This expansion is a prerequisite for the first MeteoDock release. Every upload
+or push needs explicit operator approval. GitHub–Zenodo OAuth integration is
+rejected; deposits are manual. No email may be sent.
+
+## 12 December 2026 — complete source visibility and copyable commands
+
+Expose all implemented adapter readers in the local GUI, with explicit archive
+selection where required. Display planned/investigated and consumer-only sources
+with their actual status. Every complete GUI selection has a shell-safe native CLI
+command for copying, without automatic command execution. Reuse existing science
+readers and retrieval workflows; source selection does not authorize publishing.
